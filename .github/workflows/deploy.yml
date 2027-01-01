@@ -8,7 +8,6 @@
 #   Secrets   DOKPLOY_URL         https://dokploy.your-vps.com (no trailing slash; the Dokploy panel, not the app)
 #             DOKPLOY_API_KEY     Dokploy → Settings → Profile → API keys
 #             DOKPLOY_COMPOSE_ID  the id of the Compose service (see DEPLOY.md)
-#   Variables SITE_URL            https://your-domain (fixed into the build: link previews and sitemap)
 # Pushing to ghcr.io uses the workflow's own GITHUB_TOKEN: nothing to add. Until the Dokploy secrets exist, the
 # deploy step is skipped and the image is still published.
 
@@ -81,8 +80,6 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - id: short

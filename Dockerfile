@@ -16,9 +16,6 @@ COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# The site's public address (link previews, sitemap). It's fixed into the build, so pass it as a build arg.
-ARG NEXT_PUBLIC_SITE_URL=
-ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN bun run build
 
 # ---- run ------------------------------------------------------------------

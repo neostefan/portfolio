@@ -6,8 +6,8 @@ export const site = {
   role: "Full stack developer",
   email: "stephen.adingupu@gmail.com",
   github: "https://github.com/neostefan",
-  // Fixed in at build time; set the SITE_URL variable in GitHub Actions.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // The public address, used for link previews and the sitemap.
+  url: "https://stephen-adingupu.framedwishes.com",
   description:
     "Stephen Adingupu is a full stack developer who builds web and mobile products, from the database and API to the app stores.",
 };
