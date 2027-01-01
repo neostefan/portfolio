@@ -77,18 +77,22 @@ export default function Home() {
         <section className="wrap pt-section" id="clients">
           <div data-reveal className="grid items-end gap-x-split gap-y-6 md:grid-cols-[1.45fr_1fr]">
             <h2 className="text-section">Client and company work</h2>
-            <p className="max-w-[46ch] text-lead">This work is covered by NDAs, so I only show what’s already public. Visit each site to see the product itself.</p>
+            <p className="max-w-[46ch] text-lead">This work is covered by NDAs, so I show each public page and a short summary of my part.</p>
           </div>
           <div className="mt-[clamp(40px,5vw,72px)] grid gap-x-6 gap-y-[clamp(48px,5vw,72px)] md:grid-cols-6">
             {clientWork.map((p) => (
-              <article data-reveal className="md:col-span-2 md:nth-[-n+2]:col-span-3" key={p.name}>
+              <article data-reveal className="md:col-span-2 md:nth-[-n+2]:col-span-3 md:nth-last-[-n+2]:col-span-3" key={p.name}>
                 <a className={`${shot} border border-hairline`} href={p.url} {...external} aria-label={`Open ${p.name}`}>
                   <Image className="w-full" src={p.image} alt={`${p.name} public page`} width={1920} height={1200} sizes="(max-width: 767px) 92vw, 600px" />
                 </a>
                 <p className={`${label} mt-5 text-muted`}>{p.kind}</p>
                 <h3 className="mt-1 mb-1.5 text-card">{p.name}</h3>
                 <p>{p.summary}</p>
-                {p.part && <p className="text-muted">{p.part}</p>}
+                {p.did && (
+                  <ul className="mt-4 divide-y divide-hairline border-y border-hairline text-[15px]">
+                    {p.did.map((d) => <li className="py-2.5" key={d}>{d}</li>)}
+                  </ul>
+                )}
                 <p className="mt-1.5 flex flex-wrap gap-x-5 text-blue">
                   {[{ label: p.host, url: p.url }, ...(p.links ?? [])].map((l) => (
                     <a className="py-2.5 underline decoration-1 underline-offset-4" key={l.url} href={l.url} {...external}>{l.label}</a>

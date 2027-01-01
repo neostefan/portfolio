@@ -13,4 +13,4 @@ bun run dev        # http://localhost:3000
 - **Screenshots:** `public/work/` (1920×1200 WebP, public pages only)
 - **Deploying:** [DEPLOY.md](DEPLOY.md)
 
-Client work is under NDA. Keep those entries to what each product's public website already shows.
+Client work is under NDA. Keep those entries to the public page and a short summary of the work.

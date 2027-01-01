@@ -1,5 +1,5 @@
-// Everything the site says lives here. Client work is under NDA: keep those entries to what
-// each product's public website already shows (name, what it is, link, public screenshot).
+// Everything the site says lives here. Client work is under NDA: keep those entries to the public
+// page, its link, and a short summary of Stephen's part as it appears in the CV.
 
 export const site = {
   name: "Stephen Adingupu",
@@ -53,7 +53,7 @@ export const ownProducts: (Project & { kind: string; points: string[]; stack: st
   },
 ];
 
-export const clientWork: (Project & { kind: string; part?: string; links?: { label: string; url: string }[] })[] = [
+export const clientWork: (Project & { kind: string; did?: string[]; links?: { label: string; url: string }[] })[] = [
   {
     name: "ClevStudy",
     kind: "Education",
@@ -61,6 +61,12 @@ export const clientWork: (Project & { kind: string; part?: string; links?: { lab
     url: "https://clevstudy.com",
     host: "clevstudy.com",
     summary: "An intelligent tutor for KS3 and KS4 students in the UK.",
+    did: [
+      "Work mainly on the backend, including the data layer for the AI tutor",
+      "Built Paddle subscriptions, with a plan for each child",
+      "Built the emails that keep parents up to date",
+      "Built mobile app screens and connected them to the API",
+    ],
     links: [
       { label: "App Store", url: "https://apps.apple.com/ng/app/clevstudy/id6803109762" },
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.clevstudy.app" },
@@ -73,6 +79,13 @@ export const clientWork: (Project & { kind: string; part?: string; links?: { lab
     url: "https://pqpadi.com",
     host: "pqpadi.com",
     summary: "JAMB exam preparation with lessons, quizzes and practice questions.",
+    did: [
+      "Work mainly on the backend",
+      "Built Paystack payments by card, bank transfer and OPay",
+      "Built sign-in, referrals, the study planner and offline lessons",
+      "Built mobile app screens and connected them to the API",
+    ],
+    links: [{ label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.versavvy.pqpadi" }],
   },
   {
     name: "Moniger",
@@ -81,7 +94,10 @@ export const clientWork: (Project & { kind: string; part?: string; links?: { lab
     url: "https://moniger.com",
     host: "moniger.com",
     summary: "Spending, budgeting, saving and investing in one app.",
-    part: "I worked on the admin dashboard.",
+    did: [
+      "Worked on the admin dashboard, built with Next.js and Redux",
+      "Built the monthly spending report in Node.js, run on Google Cloud",
+    ],
   },
   {
     name: "Muta",
@@ -90,7 +106,10 @@ export const clientWork: (Project & { kind: string; part?: string; links?: { lab
     url: "https://www.muta.co",
     host: "muta.co",
     summary: "A game-like way to learn African languages.",
-    part: "I work on the tutor portal and the admin dashboard.",
+    did: [
+      "Develop the tutor portal and the admin dashboard with Next.js",
+      "Connect both to the backend team’s REST APIs",
+    ],
     links: [{ label: "Tutor portal", url: "https://app.muta.co/tutors/login" }],
   },
   {
@@ -101,12 +120,30 @@ export const clientWork: (Project & { kind: string; part?: string; links?: { lab
     host: "trendteon.com",
     summary: "A marketplace where brands find and book African influencers.",
   },
+  {
+    name: "NewsTeon",
+    kind: "Media and publishing",
+    image: "/work/newsteon.webp",
+    url: "https://www.newsteon.com",
+    host: "newsteon.com",
+    summary: "Run campaigns and get stories published in the media.",
+    did: ["Worked on the backend"],
+  },
+  {
+    name: "Talkteon",
+    kind: "Meetings and podcasts",
+    image: "/work/talkteon.webp",
+    url: "https://www.talkteon.com",
+    host: "talkteon.com",
+    summary: "Video meetings you can record and turn into podcasts.",
+    did: ["Worked on the backend"],
+  },
 ];
 
 export const experience = [
   { company: "Versavvy", role: "Full stack developer", area: "ClevStudy and PQPadi", dates: "Jan 2026 – present" },
   { company: "Babelos", role: "Full stack developer", area: "Muta and Moniger", dates: "Dec 2024 – present" },
-  { company: "Excite Enterprises", role: "Full stack developer", area: "Web apps and APIs", dates: "Aug 2023 – present" },
+  { company: "Excite Enterprises", role: "Full stack developer", area: "Trendteon, NewsTeon and Talkteon", dates: "Aug 2023 – present" },
   { company: "Ndia Enterprises", role: "Full stack and React Native developer", area: "Backend and mobile apps", dates: "Jun 2023 – present" },
   { company: "Wizlink", role: "Contract full stack developer", area: "Flask and Vue.js", dates: "Aug – Oct 2024" },
   { company: "Food Concepts Plc", role: "IT intern", area: "Networks, servers and MySQL", dates: "May – Oct 2021" },
