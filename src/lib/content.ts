@@ -119,6 +119,7 @@ export const clientWork: (Project & { kind: string; did?: string[]; links?: { la
     url: "https://www.trendteon.com",
     host: "trendteon.com",
     summary: "A marketplace where brands find and book African influencers.",
+    did: ["Worked on the backend"],
   },
   {
     name: "NewsTeon",
