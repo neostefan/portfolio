@@ -1,0 +1,20 @@
+# Portfolio on Dokploy (Compose service). Set "Compose Path" to ./docker-compose.prod.yml. See DEPLOY.md.
+#
+# - GitHub Actions builds the image and pushes it to ghcr.io/neostefan/portfolio, then asks Dokploy to redeploy.
+#   pull_policy: always fetches the newest image for APP_IMAGE_TAG. Roll back by setting APP_IMAGE_TAG
+#   (e.g. sha-1a2b3c4) in Dokploy's Environment tab and redeploying.
+# - No host ports are published. Add the domain in Dokploy (Domains tab): service "portfolio-app", port 3000.
+
+services:
+  portfolio-app:
+    image: ghcr.io/neostefan/portfolio:${APP_IMAGE_TAG:-latest}
+    pull_policy: always
+    restart: unless-stopped
+    expose:
+      - "3000"
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true

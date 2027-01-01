@@ -1,0 +1,115 @@
+# Build, publish and deploy the portfolio.
+#
+#   push to main  ─▶ check (lint + types) ─▶ image (build, push to ghcr.io) ─▶ deploy (Dokploy redeploys the stack)
+#   tag v1.2.3    ─▶ check ─▶ image tagged 1.2.3 and 1.2 (not deployed: set APP_IMAGE_TAG in Dokploy to run or roll back to it)
+#   pull request  ─▶ check, and a test build of the image (nothing is pushed or deployed)
+#
+# Needs, in GitHub → Settings → Secrets and variables → Actions:
+#   Secrets   DOKPLOY_URL         https://dokploy.your-vps.com (no trailing slash; the Dokploy panel, not the app)
+#             DOKPLOY_API_KEY     Dokploy → Settings → Profile → API keys
+#             DOKPLOY_COMPOSE_ID  the id of the Compose service (see DEPLOY.md)
+#   Variables SITE_URL            https://your-domain (fixed into the build: link previews and sitemap)
+# Pushing to ghcr.io uses the workflow's own GITHUB_TOKEN: nothing to add. Until the Dokploy secrets exist, the
+# deploy step is skipped and the image is still published.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  check:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+
+  image:
+    name: Build image
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.short.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Sign in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=ref,event=pr
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - id: short
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy to Dokploy
+    needs: image
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Redeploy the Compose service
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          DOKPLOY_COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+          TAG: ${{ needs.image.outputs.tag }}
+        run: |
+          if [ -z "$DOKPLOY_URL" ] || [ -z "$DOKPLOY_API_KEY" ] || [ -z "$DOKPLOY_COMPOSE_ID" ]; then
+            echo "::notice::Dokploy secrets aren't set yet, so nothing was deployed. The image is published as ${IMAGE}:${TAG}."
+            exit 0
+          fi
+          # Dokploy pulls the compose file's image again (pull_policy: always) and restarts the app.
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST "${DOKPLOY_URL%/}/api/compose.deploy" \
+            -H "Content-Type: application/json" -H "x-api-key: ${DOKPLOY_API_KEY}" \
+            -d "{\"composeId\":\"${DOKPLOY_COMPOSE_ID}\",\"title\":\"${TAG}\",\"description\":\"GitHub Actions run ${GITHUB_RUN_ID}\"}")
+          echo "Dokploy answered ${code}"
+          if [ "${code}" -lt 200 ] || [ "${code}" -ge 300 ]; then head -c 500 response.txt; exit 1; fi
+          echo "::notice::Deploy of ${IMAGE}:${TAG} started on Dokploy. Follow it in the service's Deployments tab."

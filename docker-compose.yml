@@ -1,0 +1,9 @@
+# Try the production image locally:  bun run docker:prod   → http://localhost:3002
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: http://localhost:3002
+    ports:
+      - "127.0.0.1:3002:3000"
