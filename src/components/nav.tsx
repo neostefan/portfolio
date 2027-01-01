@@ -10,6 +10,7 @@ const links = [
   ["Client work", "#clients"],
   ["Experience", "#experience"],
   ["Skills", "#skills"],
+  ["About", "#about"],
 ];
 
 export function Nav() {
@@ -17,19 +18,19 @@ export function Nav() {
   const close = () => menu.current?.removeAttribute("open");
 
   return (
-    <header className="wrap relative z-5 grid min-h-17 grid-cols-[1fr_auto] items-center md:min-h-20 md:grid-cols-[1fr_auto_1fr]">
-      <a className="font-display text-[20px] leading-[1.2] font-medium tracking-[-0.02em]" href="#top">{site.name}</a>
-      <nav className="hidden gap-5 md:flex lg:gap-8" aria-label="Main">
+    <header className="wrap relative z-5 grid min-h-17 grid-cols-[1fr_auto] items-center lg:min-h-20 lg:grid-cols-[1fr_auto_1fr]">
+      <a className="font-display text-[20px] leading-[1.2] font-medium tracking-[-0.02em] whitespace-nowrap" href="#top">{site.name}</a>
+      <nav className="hidden gap-8 lg:flex" aria-label="Main">
         {links.map(([label, href]) => (
           <a key={href} className="py-2.5 underline-offset-[6px] hover:underline" href={href}>{label}</a>
         ))}
       </nav>
-      <div className="hidden justify-self-end md:block">
+      <div className="hidden justify-self-end lg:block">
         <a className={button} href={`mailto:${site.email}`}>Email me</a>
       </div>
       <details
         ref={menu}
-        className="md:hidden"
+        className="lg:hidden"
         data-menu
         onToggle={(e) => {
           if (!e.currentTarget.open || matchMedia("(prefers-reduced-motion: reduce)").matches) return;

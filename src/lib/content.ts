@@ -12,6 +12,11 @@ export const site = {
     "Stephen Adingupu is a full stack developer who builds web and mobile products, from the database and API to the app stores.",
 };
 
+export const about = [
+  "I’m a full stack developer based in Nigeria. Most of my work is on education and finance products, and I enjoy seeing something through from the first database table to the finished app.",
+  "Away from work, I’m into games, electronics and good music. I like cooking, and I make music with my guitar. Or at least I pretend to.",
+];
+
 export type Project = {
   name: string;
   image: string;

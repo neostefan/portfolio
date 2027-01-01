@@ -41,7 +41,12 @@ export function Motion() {
       ScrollTrigger.batch(REVEAL, {
         start: "top 90%",
         once: true,
-        onEnter: (items) => gsap.to(items, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.08, overwrite: true }),
+        onEnter: (items) => {
+          // After a jump (a menu link, say), whatever was skipped shows at once, so what's on screen doesn't wait its turn.
+          const above = (el: Element) => el.getBoundingClientRect().bottom < 0;
+          gsap.set(items.filter(above), { y: 0, opacity: 1, overwrite: true });
+          gsap.to(items.filter((el) => !above(el)), { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.08, overwrite: true });
+        },
       });
       // The last items can't always reach the line above, so the end of the page shows whatever is left.
       ScrollTrigger.create({

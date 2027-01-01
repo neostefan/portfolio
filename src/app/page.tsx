@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
 import { button, label, textLink } from "@/components/styles";
-import { clientWork, experience, ownProducts, site, skills, training } from "@/lib/content";
+import { about, clientWork, experience, ownProducts, site, skills, training } from "@/lib/content";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 const shot = "block overflow-hidden rounded-media bg-stone";
@@ -139,6 +139,13 @@ export default function Home() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        <section className="wrap grid gap-x-split gap-y-6 pb-section md:grid-cols-[1fr_1.45fr]" id="about">
+          <h2 data-reveal className="text-section">About me</h2>
+          <div data-reveal className="grid max-w-[34em] gap-5 text-[clamp(18px,1.7vw,24px)] leading-[1.45] text-pretty">
+            {about.map((p) => <p key={p}>{p}</p>)}
           </div>
         </section>
       </main>
